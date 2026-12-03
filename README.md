@@ -1,6 +1,6 @@
 # Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation
 
-Official implementation repository accompanying the manuscript submitted to *Geomatica* (Elsevier) by Agus Ambarwari, Emir Husni, Reza Darmakusuma, Deni Suwardhi, and Nabil Mahmood Hewahi.
+Official implementation repository accompanying the manuscript submitted to *Geomatica* (Elsevier).
 
 ## Overview
 
