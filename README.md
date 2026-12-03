@@ -1,6 +1,6 @@
 # Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation
 
-Official implementation repository accompanying the manuscript submitted to *ISPRS Open Journal of Photogrammetry and Remote Sensing* (Agus Ambarwari, Emir Husni, Reza Darmakusuma, Deni Suwardhi, and Nabil Mahmood Hewahi).
+Official implementation repository accompanying the manuscript submitted to *Geomatica* (Elsevier) by Agus Ambarwari, Emir Husni, Reza Darmakusuma, Deni Suwardhi, and Nabil Mahmood Hewahi.
 
 ## Overview
 
@@ -84,7 +84,7 @@ If you use this code or model weights in your research, please cite:
 @article{ambarwari2026automated,
   title   = {Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation},
   author  = {Ambarwari, Agus and Husni, Emir and Darmakusuma, Reza and Suwardhi, Deni and Hewahi, Nabil Mahmood},
-  journal = {ISPRS Open Journal of Photogrammetry and Remote Sensing},
+  journal = {Geomatica},
   year    = {2026},
   note    = {Under review}
 }
