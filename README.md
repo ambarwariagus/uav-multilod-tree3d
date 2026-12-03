@@ -83,9 +83,9 @@ If you use this code or model weights in your research, please cite:
 ```bibtex
 @article{ambarwari2026automated,
   title   = {Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation},
-  author  = {Ambarwari, Agus and Husni, Emir and Darmakusuma, Reza and Suwardhi, Deni and Hewahi, Nabil Mahmood},
+  author  = {author1, author2, author3, author4, and author5},
   journal = {Geomatica},
-  year    = {2026},
+  year    = {202X},
   note    = {Under review}
 }
 ```
