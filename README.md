@@ -32,6 +32,9 @@ uav-multilod-tree3d/
 │   └── pipeline.py                           # Automated end-to-end ITCD pipeline runner
 ├── tree_params/                              # Tree parameter extraction & allometric DBH estimation
 ├── tree_cityjson/                            # MATLAB scripts for LoD1–LoD3 reconstruction & CityJSON v2.0 export
+│   ├── gen_svo_lod1_val.m                    # LoD1 CityJSON v2.0 generator (crown footprint extrusion)
+│   ├── gen_svo_lod2_val.m                    # LoD2 CityJSON v2.0 generator (parametric paraboloid + trunk)
+│   └── gen_svo_lod3_val.m                    # LoD3 CityJSON v2.0 generator (native nDSM crown mesh + edge taper)
 ├── notebooks/
 │   └── run_inference.ipynb                   # Google Colab inference & post-processing notebook
 ├── configs/                                  # Default training, DC-GNMS, and 3D modeling parameters
