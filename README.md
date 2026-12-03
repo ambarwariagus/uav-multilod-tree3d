@@ -1,6 +1,4 @@
-# uav-multilod-tree3d
-
-**Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation**
+# Automated Multi-Level of Detail Urban Tree Reconstruction from UAV Imagery Using Self-Training-Based Tree Crown Delineation
 
 Official implementation repository accompanying the manuscript submitted to *ISPRS Open Journal of Photogrammetry and Remote Sensing* (Agus Ambarwari, Emir Husni, Reza Darmakusuma, Deni Suwardhi, and Nabil Mahmood Hewahi).
 
