@@ -2,6 +2,9 @@
 
 Official implementation repository accompanying the manuscript submitted to *Geomatica* (Elsevier).
 
+> [!NOTE]
+> The full source code will be published upon acceptance of the manuscript.
+
 ## Overview
 
 `uav-multilod-tree3d` provides the scripts, Colab-compatible notebooks, and configuration parameters for an automated operational pipeline that transforms pre-generated UAV photogrammetric products (RGB orthophoto, nDSM, and DTM) into standardized **OGC CityJSON v2.0** 3D urban tree models across three Levels of Detail (**LoD1–LoD3**):
@@ -11,24 +14,35 @@ Official implementation repository accompanying the manuscript submitted to *Geo
 3. **Tree Parameter Extraction:** Automated extraction of crown centroid (horizontal stem proxy), crown area, Minimum Rotated Rectangle (MRR) crown diameter, nDSM tree height, architectural crown-base proxy (`0.25 H_tree` with slope compensation), and allometric DBH proxy.
 4. **Multi-LoD CityJSON Reconstruction & Validation:** Generation of CityJSON v2.0 `SolitaryVegetationObject` models at **LoD1** (crown extrusion), **LoD2** (parametric paraboloid + cylindrical trunk), and **LoD3** (nDSM-triangulated watertight crown with local despike filtering and edge beveling), validated with `cjval` and `val3dity`.
 
+![Overview of the automated multi-LoD urban tree reconstruction pipeline](assets/pipeline_overview.png)
+
 ## Repository Structure
 
 ```text
 uav-multilod-tree3d/
+├── itcd/                                     # Core ITCD package (tiling, Mask R-CNN, georeferencing, NMS)
+│   ├── __init__.py                           # Package exports
+│   ├── config.py                             # ITCDInferenceConfig dataclass
+│   ├── tiling.py                             # Raster splitting and tiling utilities
+│   ├── detector.py                           # Detectron2 inference engine
+│   ├── converter.py                          # RLE bitmask to polygon vectorization
+│   ├── georeference.py                       # Pixel to GIS coordinate projection
+│   ├── spatial_nms.py                        # Baseline Spatial NMS (from itcd-domain-aware)
+│   ├── dc_gnms.py                            # Divide-and-Conquer Geometric NMS (planned)
+│   └── pipeline.py                           # Automated end-to-end ITCD pipeline runner
+├── tree_params/                              # Tree parameter extraction & allometric DBH estimation
+├── tree_cityjson/                            # MATLAB scripts for LoD1–LoD3 reconstruction & CityJSON v2.0 export
 ├── notebooks/
-│   ├── 01_self_training_maskrcnn_lsj.ipynb   # Teacher–student self-training & LSJ (Google Colab)
-│   ├── 02_dc_gnms_postprocessing.ipynb       # Area-scale DC-GNMS & sensitivity analysis
-│   └── 03_multilod_cityjson_builder.ipynb    # Parameter extraction & LoD1–LoD3 CityJSON generation
-├── src/
-│   ├── dc_gnms.py                            # Standalone DC-GNMS implementation
-│   ├── tree_parameters.py                    # Geometric parameter extraction & allometric DBH proxy
-│   └── cityjson_reconstructor.py             # LoD1, LoD2, and LoD3 CityJSON v2.0 builders
-├── configs/
-│   └── default_params.yaml                   # Default training, DC-GNMS, and 3D modeling parameters
+│   └── run_inference.ipynb                   # Google Colab inference & post-processing notebook
+├── configs/                                  # Default training, DC-GNMS, and 3D modeling parameters
 ├── examples/
 │   ├── sample_input/                         # Sample RGB tile, nDSM/DTM clip, and raw tile predictions
 │   └── sample_output/                        # Refined GeoPackage crowns & validated LoD1–LoD3 CityJSON
-├── requirements.txt
+├── assets/
+│   └── pipeline_overview.png                 # Pipeline illustration figure
+├── .gitignore
+├── pyproject.toml                            # Package build & metadata configuration
+├── requirements.txt                          # Python dependencies
 └── LICENSE
 ```
 
@@ -59,11 +73,13 @@ Experiments were conducted on Google Colab Pro (Tesla T4 GPU, 15 GB VRAM) with:
 - PyTorch `2.10` (CUDA `12.8`)
 - Detectron2 `0.6`
 - Geospatial & 3D libraries: `geopandas`, `shapely`, `rasterio`, `scipy`, `numpy`, `cjio`
+- MATLAB (for LoD1–LoD3 3D tree reconstruction and CityJSON export in `tree_cityjson/`)
 
 ```bash
 git clone https://github.com/ambarwariagus/uav-multilod-tree3d.git
 cd uav-multilod-tree3d
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Validation Tools

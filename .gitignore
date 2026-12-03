@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Conda
+.conda/
+
+# Google Drive data, output, and generated artifacts
+data/
+output/
+*.tif
+*.tiff
+*.aux.xml
+*.geojson
+*.gpkg
+
+# MATLAB temporary files
+*.asv
+*.mex*
+
+# Logs
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary exclusion until manuscript acceptance
+itcd/*.py
+notebooks/*.ipynb
+tree_params/*.py
+tree_cityjson/*.m
+
+# Keep empty directory structure
+!.gitkeep
